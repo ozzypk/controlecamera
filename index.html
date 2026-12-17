@@ -147,7 +147,7 @@
                     <h3 id="scanner-titulo" class="text-base font-extrabold text-white flex items-center gap-2">
                         <i class="fa-solid fa-camera text-cyan-400"></i> Escanear MAC
                     </h3>
-                    <p class="text-[11px] text-slate-300 font-mono">Buscando padrão XX:XX:XX:XX:XX:XX</p>
+                    <p class="text-[11px] text-slate-300 font-mono">Aceita :, -, ., espaços ou 12 hex → XX:XX:XX:XX:XX:XX</p>
                 </div>
                 <button type="button" onclick="fecharScannerMac()" aria-label="Fechar câmera" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
                     Fechar
@@ -193,7 +193,7 @@
                 </nav>
             </div>
             <div class="p-4 text-xs text-slate-400 border-t border-slate-800 flex items-center justify-between">
-                <span>FibraControl v3.5</span>
+                <span>FibraControl v3.6</span>
                 <span id="status-rede" class="text-[11px] font-semibold text-emerald-400">Online</span>
             </div>
         </aside>
@@ -688,17 +688,26 @@
 
         function extrairMacDaLeitura(textoLido) {
             const texto = String(textoLido || '').trim().toUpperCase();
+            if (!texto) return null;
 
-            // 1. Procura padrão explícito XX:XX:XX:XX:XX:XX ou XX-XX-XX-XX-XX-XX
-            const matchComSeparador = texto.match(/\b([0-9A-F]{2}[:-]){5}[0-9A-F]{2}\b/);
-            if (matchComSeparador) {
-                return matchComSeparador[0].replace(/-/g, ':');
+            // 1. Procura 6 pares hexadecimais separados por :, -, . ou espaço (com espaços opcionais ao redor)
+            const regexSeparado = /(?:^|[^0-9A-F])([0-9A-F]{2}(?:\s*[:\-\.\s]\s*[0-9A-F]{2}){5})(?=$|[^0-9A-F])/g;
+            let matchSep;
+            while ((matchSep = regexSeparado.exec(texto)) !== null) {
+                const pares = matchSep[1].match(/[0-9A-F]{2}/g);
+                if (pares && pares.length === 6) {
+                    return pares.join(':');
+                }
             }
 
-            // 2. Procura bloco isolado de exatos 12 caracteres hexadecimais (sem separador no barcode)
-            const matchSemSeparador = texto.match(/\b[0-9A-F]{12}\b/);
-            if (matchSemSeparador) {
-                return matchSemSeparador[0].match(/.{2}/g).join(':');
+            // 2. Procura bloco isolado de exatamente 12 caracteres hexadecimais (sem separador)
+            const regex12Hex = /(?:^|[^0-9A-F])([0-9A-F]{12})(?=$|[^0-9A-F])/g;
+            let match12;
+            while ((match12 = regex12Hex.exec(texto)) !== null) {
+                const pares = match12[1].match(/[0-9A-F]{2}/g);
+                if (pares && pares.length === 6) {
+                    return pares.join(':');
+                }
             }
 
             return null;
@@ -728,7 +737,7 @@
 
             if (statusEl) {
                 statusEl.className = 'text-xs text-cyan-300 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 font-mono';
-                statusEl.textContent = 'Aponte a câmera para o código do MAC (XX:XX:XX:XX:XX:XX)...';
+                statusEl.textContent = 'Aponte a câmera para o código de MAC...';
             }
 
             if (boxEl) {
@@ -742,13 +751,29 @@
                 html5QrCodeInstancia = new Html5Qrcode('leitor-camera-box');
                 scannerAtivo = true;
 
+                const configScanner = {
+                    fps: 15,
+                    qrbox: { width: 300, height: 110 },
+                    aspectRatio: 1.777778
+                };
+
+                if (typeof Html5QrcodeSupportedFormats !== 'undefined') {
+                    configScanner.formatsToSupport = [
+                        Html5QrcodeSupportedFormats.QR_CODE,
+                        Html5QrcodeSupportedFormats.CODE_128,
+                        Html5QrcodeSupportedFormats.CODE_39,
+                        Html5QrcodeSupportedFormats.CODE_93,
+                        Html5QrcodeSupportedFormats.EAN_13,
+                        Html5QrcodeSupportedFormats.EAN_8,
+                        Html5QrcodeSupportedFormats.UPC_A,
+                        Html5QrcodeSupportedFormats.UPC_E,
+                        Html5QrcodeSupportedFormats.ITF
+                    ];
+                }
+
                 await html5QrCodeInstancia.start(
                     { facingMode: 'environment' },
-                    {
-                        fps: 12,
-                        qrbox: { width: 250, height: 140 },
-                        aspectRatio: 1.333333
-                    },
+                    configScanner,
                     (decodedText) => {
                         if (!scannerAtivo) return;
                         const macEncontrado = extrairMacDaLeitura(decodedText);
@@ -763,7 +788,7 @@
                             mostrarToast(`MAC lido: ${macEncontrado}`, 'success');
                         } else if (statusEl) {
                             statusEl.className = 'text-xs text-amber-300 bg-amber-950/50 border border-amber-800/60 rounded-xl px-3 py-2 font-mono';
-                            statusEl.textContent = `Código "${String(decodedText).slice(0, 28)}" não é MAC XX:XX:XX:XX:XX:XX. Continue apontando...`;
+                            statusEl.textContent = `Lido "${String(decodedText).slice(0, 26)}" (não é MAC). Continue apontando...`;
                         }
                     },
                     () => {}
