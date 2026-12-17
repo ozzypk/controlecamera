@@ -52,7 +52,6 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* Estilo de inputs otimizado para mobile (evita zoom automático no iOS) */
         input, select {
             font-size: 16px !important;
             min-height: 44px;
@@ -75,7 +74,6 @@
             transition: transform 0.1s ease;
         }
 
-        /* Esconde barra de rolagem horizontal mantendo funcionalidade */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -84,7 +82,6 @@
             scrollbar-width: none;
         }
 
-        /* Estilo para lista em cascata (details/summary) */
         details.cascata-servicos > summary {
             list-style: none;
         }
@@ -97,7 +94,7 @@
 
         #leitor-camera-box video {
             width: 100% !important;
-            height: 260px !important;
+            height: 290px !important;
             object-fit: cover;
             border-radius: 12px;
         }
@@ -113,10 +110,8 @@
 </head>
 <body class="font-sans antialiased select-none">
 
-    <!-- Toast de Notificação estilo App Nativo -->
     <div id="toast-container" class="fixed top-4 left-4 right-4 z-50 flex flex-col items-center pointer-events-none gap-2" style="padding-top: var(--safe-top);" aria-live="polite"></div>
 
-    <!-- Modal de Confirmação Estilizado -->
     <div id="modal-confirmacao" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
         <div class="glass-card max-w-sm w-full rounded-2xl p-5 space-y-4 border border-slate-700/80 shadow-2xl">
             <div class="flex items-start gap-3">
@@ -147,25 +142,24 @@
                     <h3 id="scanner-titulo" class="text-base font-extrabold text-white flex items-center gap-2">
                         <i class="fa-solid fa-camera text-cyan-400"></i> Escanear MAC
                     </h3>
-                    <p class="text-[11px] text-slate-300 font-mono">Aceita :, -, ., espaços ou 12 hex → XX:XX:XX:XX:XX:XX</p>
+                    <p class="text-[11px] text-slate-300 font-mono">Foco no código após MAC: → XX:XX:XX:XX:XX:XX</p>
                 </div>
                 <button type="button" onclick="fecharScannerMac()" aria-label="Fechar câmera" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
                     Fechar
                 </button>
             </div>
 
-            <div id="leitor-camera-box" class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800 min-h-[260px] flex items-center justify-center">
-                <span class="text-xs text-slate-400">Iniciando câmera...</span>
+            <div id="leitor-camera-box" class="bg-slate-950 rounded-xl overflow-hidden border border-slate-800 min-h-[290px] flex items-center justify-center">
+                <span class="text-xs text-slate-400">Iniciando câmera com foco automático...</span>
             </div>
 
             <p id="scanner-status-leitura" class="text-xs text-cyan-300 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 font-mono">
-                Aponte a câmera para o código de barras ou QR Code do MAC.
+                Enquadre a etiqueta (campo amplo aberto).
             </p>
         </div>
     </div>
 
     <div class="flex min-h-screen">
-        <!-- Sidebar (Apenas Desktop/Tablet grande) -->
         <aside class="w-64 bg-slate-950 text-white flex-col justify-between hidden lg:flex border-r border-slate-800/80 shrink-0">
             <div>
                 <div class="p-5 text-xl font-extrabold tracking-wider flex items-center gap-2.5 border-b border-slate-800">
@@ -193,14 +187,12 @@
                 </nav>
             </div>
             <div class="p-4 text-xs text-slate-400 border-t border-slate-800 flex items-center justify-between">
-                <span>FibraControl v3.6</span>
+                <span>FibraControl v3.7</span>
                 <span id="status-rede" class="text-[11px] font-semibold text-emerald-400">Online</span>
             </div>
         </aside>
 
-        <!-- Conteúdo Principal -->
         <main class="flex-1 flex flex-col min-w-0">
-            <!-- App Bar Superior Fixa -->
             <header class="sticky top-0 z-30 bg-[#090d16]/90 backdrop-blur-lg px-4 py-3 flex justify-between items-center border-b border-slate-800/80">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 shadow-md shadow-cyan-500/20 lg:hidden">
@@ -288,7 +280,6 @@
                         </form>
                     </div>
 
-                    <!-- Lista Mobile-Friendly de Últimos Lançamentos (5 visíveis + cascata) -->
                     <div class="space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                             <div class="flex items-center gap-2">
@@ -306,7 +297,6 @@
                             </div>
                         </div>
 
-                        <!-- Cards Mobile para Lançamentos -->
                         <div id="lista-cards-lancamentos" class="space-y-2.5"></div>
                     </div>
                 </section>
@@ -323,7 +313,6 @@
                             </button>
                         </div>
 
-                        <!-- Chips de Período com rolagem horizontal no celular -->
                         <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
                             <button type="button" onclick="aplicarAtalhoPeriodo('hoje')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700 tap-active cursor-pointer">
                                 Hoje
@@ -340,7 +329,6 @@
                         </div>
                     </div>
 
-                    <!-- Filtros Compactos -->
                     <div class="glass-card p-4 rounded-2xl space-y-3">
                         <div class="grid grid-cols-2 gap-3">
                             <div>
@@ -364,7 +352,6 @@
                         </div>
                     </div>
 
-                    <!-- KPIs em Grid -->
                     <div class="grid grid-cols-2 lg:grid-cols-3 gap-3">
                         <div class="glass-card p-4 rounded-2xl border-l-4 border-l-emerald-500">
                             <p class="text-[11px] uppercase font-bold text-slate-300">Faturamento</p>
@@ -385,7 +372,6 @@
                         </div>
                     </div>
 
-                    <!-- Gráficos -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                         <div class="glass-card p-4 rounded-2xl lg:col-span-7">
                             <div class="flex items-center justify-between mb-3">
@@ -404,7 +390,6 @@
                         </div>
                     </div>
 
-                    <!-- Ranking Técnicos -->
                     <div class="glass-card p-4 rounded-2xl">
                         <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
                             <i class="fa-solid fa-ranking-star text-amber-400"></i> Ranking por Técnico
@@ -412,7 +397,6 @@
                         <div id="ranking-tecnicos-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                     </div>
 
-                    <!-- Lista Detalhada do Período (5 visíveis + cascata) -->
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <h3 class="text-sm font-bold text-white">Detalhamento do Período</h3>
@@ -500,7 +484,6 @@
 
                 <!-- ABA 5: GESTÃO / ADMIN -->
                 <section id="aba-gestao" class="space-y-4 hidden">
-                    <!-- Backup & Importação -->
                     <div class="glass-card p-4 rounded-2xl space-y-3 border border-cyan-500/30">
                         <h2 class="text-base font-extrabold text-white flex items-center gap-2">
                             <i class="fa-solid fa-database text-cyan-400"></i> Backup &amp; Importação
@@ -526,7 +509,6 @@
                         </div>
                     </div>
 
-                    <!-- Equipe Técnica -->
                     <div class="glass-card p-4 rounded-2xl space-y-3">
                         <h3 class="text-base font-extrabold text-white">Equipe Técnica</h3>
                         <form id="form-usuario" onsubmit="salvarUsuario(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -542,7 +524,6 @@
                         <div id="lista-usuarios-cards" class="space-y-2 pt-2"></div>
                     </div>
 
-                    <!-- Histórico Geral de Serviços na Gestão (5 visíveis + cascata) -->
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <h3 class="text-sm font-bold text-white flex items-center gap-2">
@@ -558,7 +539,6 @@
         </main>
     </div>
 
-    <!-- Navegação Inferior Mobile (Abaixo de lg) -->
     <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#090d16]/95 backdrop-blur-xl border-t border-slate-800/90 bottom-nav flex justify-around items-center px-1 pt-1.5" aria-label="Navegação mobile">
         <button type="button" onclick="mudarAba('lancamentos')" id="nav-lancamentos" class="flex flex-col items-center gap-1 px-2 py-1 rounded-xl text-cyan-400 tap-active cursor-pointer">
             <i class="fa-solid fa-pen-to-square text-base"></i>
@@ -686,31 +666,65 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function normalizarSequenciaParaMac(trecho) {
+            const limpo = String(trecho || '').trim().toUpperCase();
+            if (!limpo) return null;
+
+            const regexSeparado = /(?:^|[^0-9A-F])([0-9A-F]{2}(?:\s*[:\-\.\s]\s*[0-9A-F]{2}){5})(?=$|[^0-9A-F])/;
+            const mSep = limpo.match(regexSeparado);
+            if (mSep && mSep[1]) {
+                const pares = mSep[1].match(/[0-9A-F]{2}/g);
+                if (pares && pares.length === 6) return pares.join(':');
+            }
+
+            const regex12Hex = /(?:^|[^0-9A-F])([0-9A-F]{12})(?=$|[^0-9A-F])/;
+            const m12 = limpo.match(regex12Hex);
+            if (m12 && m12[1]) {
+                const pares = m12[1].match(/[0-9A-F]{2}/g);
+                if (pares && pares.length === 6) return pares.join(':');
+            }
+
+            return null;
+        }
+
         function extrairMacDaLeitura(textoLido) {
             const texto = String(textoLido || '').trim().toUpperCase();
             if (!texto) return null;
 
-            // 1. Procura 6 pares hexadecimais separados por :, -, . ou espaço (com espaços opcionais ao redor)
-            const regexSeparado = /(?:^|[^0-9A-F])([0-9A-F]{2}(?:\s*[:\-\.\s]\s*[0-9A-F]{2}){5})(?=$|[^0-9A-F])/g;
-            let matchSep;
-            while ((matchSep = regexSeparado.exec(texto)) !== null) {
-                const pares = matchSep[1].match(/[0-9A-F]{2}/g);
-                if (pares && pares.length === 6) {
-                    return pares.join(':');
+            // 1. Força ler primeiro a sequência que vem logo após "MAC:" (ou "MAC" com dois-pontos/espaço)
+            const posMac = texto.match(/MAC\s*[:\-]?\s*([0-9A-F\s:\-\.]{12,35})/);
+            if (posMac && posMac[1]) {
+                const macAposRotulo = normalizarSequenciaParaMac(posMac[1]);
+                if (macAposRotulo) return macAposRotulo;
+
+                // Se vier logo após MAC: uma sequência colada de 12 hexadecimais
+                const hexAposRotulo = posMac[1].replace(/[^0-9A-F]/g, '').slice(0, 12);
+                if (/^[0-9A-F]{12}$/.test(hexAposRotulo)) {
+                    return hexAposRotulo.match(/.{2}/g).join(':');
                 }
             }
 
-            // 2. Procura bloco isolado de exatamente 12 caracteres hexadecimais (sem separador)
-            const regex12Hex = /(?:^|[^0-9A-F])([0-9A-F]{12})(?=$|[^0-9A-F])/g;
-            let match12;
-            while ((match12 = regex12Hex.exec(texto)) !== null) {
-                const pares = match12[1].match(/[0-9A-F]{2}/g);
-                if (pares && pares.length === 6) {
-                    return pares.join(':');
-                }
-            }
+            // 2. Fallback para qualquer padrão de MAC no texto lido
+            return normalizarSequenciaParaMac(texto);
+        }
 
-            return null;
+        async function aplicarFocoContinuoNaCamera() {
+            if (!html5QrCodeInstancia) return;
+            try {
+                const videoEl = document.querySelector('#leitor-camera-box video');
+                const stream = videoEl && videoEl.srcObject;
+                const track = stream && stream.getVideoTracks && stream.getVideoTracks()[0];
+                if (track && typeof track.getCapabilities === 'function' && typeof track.applyConstraints === 'function') {
+                    const caps = track.getCapabilities();
+                    const constraints = { advanced: [] };
+                    if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
+                        constraints.advanced.push({ focusMode: 'continuous' });
+                    }
+                    if (constraints.advanced.length > 0) {
+                        await track.applyConstraints(constraints);
+                    }
+                }
+            } catch {}
         }
 
         async function abrirScannerMac(inputId) {
@@ -737,7 +751,7 @@
 
             if (statusEl) {
                 statusEl.className = 'text-xs text-cyan-300 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 font-mono';
-                statusEl.textContent = 'Aponte a câmera para o código de MAC...';
+                statusEl.textContent = 'Aponte para o código após MAC: (campo amplo)...';
             }
 
             if (boxEl) {
@@ -752,8 +766,13 @@
                 scannerAtivo = true;
 
                 const configScanner = {
-                    fps: 15,
-                    qrbox: { width: 300, height: 110 },
+                    fps: 18,
+                    qrbox: (viewfinderWidth, viewfinderHeight) => {
+                        const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
+                        const boxW = Math.max(240, Math.floor(viewfinderWidth * 0.86));
+                        const boxH = Math.max(110, Math.min(200, Math.floor(minEdge * 0.52)));
+                        return { width: boxW, height: boxH };
+                    },
                     aspectRatio: 1.777778
                 };
 
@@ -767,7 +786,8 @@
                         Html5QrcodeSupportedFormats.EAN_8,
                         Html5QrcodeSupportedFormats.UPC_A,
                         Html5QrcodeSupportedFormats.UPC_E,
-                        Html5QrcodeSupportedFormats.ITF
+                        Html5QrcodeSupportedFormats.ITF,
+                        Html5QrcodeSupportedFormats.DATA_MATRIX
                     ];
                 }
 
@@ -788,11 +808,13 @@
                             mostrarToast(`MAC lido: ${macEncontrado}`, 'success');
                         } else if (statusEl) {
                             statusEl.className = 'text-xs text-amber-300 bg-amber-950/50 border border-amber-800/60 rounded-xl px-3 py-2 font-mono';
-                            statusEl.textContent = `Lido "${String(decodedText).slice(0, 26)}" (não é MAC). Continue apontando...`;
+                            statusEl.textContent = `Lido "${String(decodedText).slice(0, 26)}" (sem MAC válido). Continue apontando...`;
                         }
                     },
                     () => {}
                 );
+
+                setTimeout(() => aplicarFocoContinuoNaCamera(), 400);
             } catch (err) {
                 console.error('Erro ao iniciar câmera:', err);
                 scannerAtivo = false;
